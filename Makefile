@@ -1,5 +1,5 @@
 Q ?= @
-CC = arm-none-eabi-gcc
+CC = ~/numworks/gcc-arm-none-eabi-10.3-2021.10-x86_64-linux/gcc-arm-none-eabi-10.3-2021.10/bin/arm-none-eabi-gcc
 BUILD_DIR = output
 NWLINK = npx --yes -- nwlink@0.0.16
 LINK_GC = 1
@@ -54,7 +54,7 @@ $(BUILD_DIR)/%.elf: $(BUILD_DIR)/%.nwa src/input.txt
 	@echo "ELF     $@"
 	$(Q) $(NWLINK) nwa-elf --external-data src/input.txt $< $@
 
-$(BUILD_DIR)/app.nwa: $(call object_for,$(src)) $(BUILD_DIR)/icon.o
+$(BUILD_DIR)/app.nwa: $(call object_for,$(src)) $(BUILD_DIR)/icon.o | src/word_list.txt
 	@echo "LD      $@"
 	$(Q) $(CC) $(CFLAGS) $(LDFLAGS) $^ -o $@
 
